@@ -1,0 +1,27 @@
+<?php
+class CSRF
+{
+    public static function generateToken(): string
+    {
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+
+        return $_SESSION['csrf_token'];
+    }
+
+    public static function validateToken(string $token): bool
+    {
+        if (empty($_SESSION['csrf_token']) || $token === '') {
+            return false;
+        }
+
+        $valid = hash_equals($_SESSION['csrf_token'], $token);
+
+        if ($valid) {
+            unset($_SESSION['csrf_token']);
+        }
+
+        return $valid;
+    }
+}
