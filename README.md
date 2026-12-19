@@ -1,7 +1,7 @@
 ## Project Information
 
 - **Name:** Tareq ElRayyes
-- **Instructor:** Mohammed Zoqlam
+- **Instructor:** Mohammed Zoqlam - Yousef Sabbah
 - **Repository Name:** ClinicDesk
 
 # ClinicDesk
