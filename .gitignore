@@ -1,5 +1,4 @@
 # Local database credentials
-/config/database.php
 
 # Runtime uploads
 /public/uploads/avatars/*
@@ -29,3 +28,6 @@ Thumbs.db
 *.zip
 adminlte_old/
 clinicdesk_backup*/
+
+# Docker / local environment
+.env
