@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.env
+docs
+*.md
+Makefile
+docker-compose.yml
+public/uploads/*/*
+!public/uploads/*/.gitkeep!public/uploads/*/index.php
+!public/uploads/*/.htaccess

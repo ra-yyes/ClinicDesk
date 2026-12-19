@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    container_name: clinicdesk-app
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      BASE_URL: http://localhost:${APP_PORT:-8080}/
+      DB_NAME: ${DB_NAME:-clinicdesk_db}
+      DB_USER: ${DB_USER:-clinic}
+      DB_PASS: ${DB_PASS:-clinicpass}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/var/www/html/public/uploads
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: clinicdesk-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-clinicdesk_db}
+      MYSQL_USER: ${DB_USER:-clinic}
+      MYSQL_PASSWORD: ${DB_PASS:-clinicpass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-rootpass}
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/clinicdesk_db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  dbdata:
+  uploads:
